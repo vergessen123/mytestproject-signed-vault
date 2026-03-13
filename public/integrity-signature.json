@@ -1,8 +1,8 @@
 {
   "schema": "vault-frontend-signature-v1",
   "algorithm": "ed25519",
-  "signedAt": "2026-03-13T13:08:54.735Z",
-  "manifestSha256": "9459309978a36acef5350a2d6f3f559a127819d7c71655b6b4de92486718148c",
-  "signatureBase64": "Mxzk8bsRo8QYhQa0of+zjcTYcusgHSvDXEYinhGI3tK7Tc6cUb9fy7yVDcUMVENu9abNC7eokiSeH6cy+MaWAA==",
+  "signedAt": "2026-03-13T14:56:46.754Z",
+  "manifestSha256": "33dfb6aa307a8cfe938946acbb60a42bac906dd3cb44339651cbe73bf0839025",
+  "signatureBase64": "Pz0vFKK4OPlhumbgKQkgms0YtzhY/2TrLjHsmx57HK3CRf6PK1M9aEbAmP+Ytn4OiB4wfRegzVeO0x+9D+6PBQ==",
   "publicKeyFingerprint": "42ca8cb3d71006ff"
 }

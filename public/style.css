@@ -67,6 +67,16 @@ body {
   gap: 8px;
 }
 
+.lang-select {
+  font: inherit;
+  font-size: 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: #fcfcfb;
+  color: #3a3a36;
+  padding: 6px 10px;
+}
+
 .doc-card {
   background: var(--card-bg);
   border: 1px solid var(--line);
@@ -247,6 +257,37 @@ h2 {
   margin-top: 10px;
   border-top: 1px dashed var(--line);
   padding-top: 10px;
+}
+
+.footer-card {
+  display: grid;
+  gap: 10px;
+}
+
+.community-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.feedback-form {
+  display: grid;
+  gap: 10px;
+}
+
+.feedback-form textarea,
+.feedback-form input[type="text"] {
+  font: inherit;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fcfcfb;
+  padding: 10px;
+  color: #2e2e2a;
+}
+
+.feedback-form textarea {
+  resize: vertical;
+  min-height: 96px;
 }
 
 .ops-item p {

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,58 +11,107 @@
       <header class="topbar">
         <div class="topbar-left">
           <p class="brand">Vault Workspace</p>
-          <p class="hint">Notion-like private document safe</p>
         </div>
         <div class="topbar-right">
-          <span id="walletText" class="wallet-text">未连接钱包</span>
-          <button id="logoutBtn" class="btn btn-subtle hidden">退出</button>
+          <select id="langSelect" class="lang-select" aria-label="Language">
+            <option value="en" selected>English</option>
+            <option value="zh-CN">简体中文</option>
+          </select>
+          <span id="walletText" class="wallet-text">Wallet not connected</span>
+          <button id="logoutBtn" class="btn btn-subtle hidden">Log out</button>
         </div>
       </header>
 
       <section class="doc-card">
-        <h1>签名访问的文件保险柜</h1>
+        <h1 id="mainTitle">Signature-Gated Encrypted Vault</h1>
         <div id="manifesto" class="markdown"></div>
       </section>
 
       <section id="authPanel" class="doc-card">
-        <h2>进入授权</h2>
-        <p>进入网址需要钱包签名。下载和删除文件会再次触发独立签名，并将操作哈希绑定到 Base。</p>
-        <button id="connectBtn" class="btn btn-primary">连接 MetaMask 并签名进入</button>
+        <h2 id="authTitle">Access Authorization</h2>
+        <p id="authDesc">
+          Entering this vault requires wallet signature. Download and delete require a separate signature and
+          on-chain anchor.
+        </p>
+        <button id="connectBtn" class="btn btn-primary">Connect MetaMask and Sign In</button>
       </section>
 
       <section id="vaultPanel" class="hidden">
         <div class="main-grid">
           <article class="doc-card">
             <div class="section-head">
-              <h2>文件区</h2>
+              <h2 id="filesTitle">Files</h2>
               <div class="inline-actions">
-                <button id="unlockKeyBtn" class="btn btn-subtle">解锁解密密钥</button>
-                <button id="refreshBtn" class="btn btn-subtle">刷新文件</button>
+                <button id="unlockKeyBtn" class="btn btn-subtle">Unlock Decryption Key</button>
+                <button id="refreshBtn" class="btn btn-subtle">Refresh Files</button>
               </div>
             </div>
-            <p class="muted">上传支持文本、图片、PDF 和常见文件类型。</p>
+            <p id="uploadHint" class="muted">Upload text, image, PDF, and common file formats.</p>
             <form id="uploadForm" class="upload-form">
               <input id="fileInput" type="file" name="file" required />
               <textarea
                 id="noteInput"
                 name="note"
                 rows="3"
-                placeholder="备注支持 Markdown，例如：## 合同&#10;- 版本 v2"
+                placeholder="Notes support Markdown, e.g. ## Agreement&#10;- Version v2"
               ></textarea>
-              <button type="submit" class="btn btn-primary">上传文件</button>
+              <button id="uploadBtn" type="submit" class="btn btn-primary">Upload File</button>
             </form>
             <div id="filesContainer" class="file-list"></div>
           </article>
 
           <aside class="doc-card">
             <div class="section-head">
-              <h2>链上操作记录</h2>
-              <button id="refreshLogsBtn" class="btn btn-subtle">刷新日志</button>
+              <h2 id="opsTitle">On-Chain Activity</h2>
+              <button id="refreshLogsBtn" class="btn btn-subtle">Refresh Logs</button>
             </div>
             <p id="chainHint" class="muted"></p>
             <div id="opsContainer" class="ops-list"></div>
           </aside>
         </div>
+      </section>
+
+      <section class="doc-card footer-card">
+        <div class="section-head">
+          <h2 id="communityTitle">Community & Feedback</h2>
+        </div>
+        <p id="communityHint" class="muted">Follow project updates or send private feedback directly to the owner.</p>
+        <div class="community-links">
+          <a
+            id="xLinkLabel"
+            class="btn btn-subtle"
+            href="https://x.com/Vergessen888"
+            target="_blank"
+            rel="noreferrer noopener"
+            >X @Vergessen888</a
+          >
+          <a
+            id="githubLinkLabel"
+            class="btn btn-subtle"
+            href="https://github.com/vergessen123"
+            target="_blank"
+            rel="noreferrer noopener"
+            >GitHub @vergessen123</a
+          >
+        </div>
+        <form id="feedbackForm" class="feedback-form">
+          <textarea
+            id="feedbackInput"
+            name="feedback"
+            rows="4"
+            maxlength="4000"
+            placeholder="Share feature requests, bug reports, or security feedback..."
+            required
+          ></textarea>
+          <input
+            id="feedbackContact"
+            type="text"
+            name="contact"
+            maxlength="200"
+            placeholder="Optional contact (Telegram / X / email)"
+          />
+          <button id="feedbackSubmitBtn" type="submit" class="btn btn-primary">Send Feedback</button>
+        </form>
       </section>
 
       <p id="toast" class="toast"></p>

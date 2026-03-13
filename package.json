@@ -30,7 +30,8 @@
     "jsonwebtoken": "^9.0.2",
     "marked": "^17.0.0",
     "mime-types": "^2.1.35",
-    "multer": "^2.0.2"
+    "multer": "^2.0.2",
+    "nodemailer": "^6.10.1"
   },
   "devDependencies": {
     "esbuild": "^0.25.10"

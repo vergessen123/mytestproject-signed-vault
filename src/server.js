@@ -6,6 +6,7 @@ import fs from "fs";
 import fsp from "fs/promises";
 import jwt from "jsonwebtoken";
 import multer from "multer";
+import nodemailer from "nodemailer";
 import path from "path";
 import { fileURLToPath } from "url";
 import { JsonRpcProvider, getAddress, keccak256, toUtf8Bytes, verifyMessage } from "ethers";
@@ -18,6 +19,7 @@ const dataRoot = path.join(projectRoot, "data");
 const filesRoot = path.join(dataRoot, "files");
 const metaFile = path.join(dataRoot, "files-index.json");
 const operationLogFile = path.join(dataRoot, "operations-log.json");
+const feedbackLogFile = path.join(dataRoot, "feedback-log.json");
 const publicRoot = path.join(projectRoot, "public");
 
 const PORT = Number(process.env.PORT || 3000);
@@ -42,6 +44,13 @@ const BASE_RPC_URL = process.env.BASE_RPC_URL || "https://mainnet.base.org";
 const BASE_CHAIN_ID = Number(process.env.BASE_CHAIN_ID || 8453);
 const BASE_CHAIN_NAME = process.env.BASE_CHAIN_NAME || "Base";
 const BASE_EXPLORER_TX_PREFIX = process.env.BASE_EXPLORER_TX_PREFIX || "https://basescan.org/tx/";
+const FEEDBACK_EMAIL_TO = process.env.FEEDBACK_EMAIL_TO || "tangjieyue8@gmail.com";
+const FEEDBACK_SMTP_HOST = process.env.FEEDBACK_SMTP_HOST || "";
+const FEEDBACK_SMTP_PORT = Number(process.env.FEEDBACK_SMTP_PORT || 587);
+const FEEDBACK_SMTP_SECURE = String(process.env.FEEDBACK_SMTP_SECURE || "false").toLowerCase() === "true";
+const FEEDBACK_SMTP_USER = process.env.FEEDBACK_SMTP_USER || "";
+const FEEDBACK_SMTP_PASS = process.env.FEEDBACK_SMTP_PASS || "";
+const FEEDBACK_FROM = process.env.FEEDBACK_FROM || FEEDBACK_SMTP_USER || "no-reply@vault.local";
 const OPERATION_VERSION = "vault-op-v2";
 const FRONTEND_INTEGRITY_ENFORCE = String(process.env.FRONTEND_INTEGRITY_ENFORCE || "false").toLowerCase() === "true";
 const FRONTEND_INTEGRITY_STRICT = String(process.env.FRONTEND_INTEGRITY_STRICT || "true").toLowerCase() !== "false";
@@ -62,6 +71,7 @@ const baseProvider = BASE_RPC_URL ? new JsonRpcProvider(BASE_RPC_URL, BASE_CHAIN
 const loginChallengeStore = new Map();
 const operationChallengeStore = new Map();
 const operationAuthStore = new Map();
+const feedbackTransporter = buildFeedbackTransporter();
 
 await ensureStorage();
 const frontendIntegrity = await verifyFrontendIntegrity({
@@ -525,6 +535,73 @@ app.get("/api/ops/logs", authMiddleware, async (req, res) => {
   res.json({ logs: mine });
 });
 
+app.post("/api/feedback", async (req, res) => {
+  const contentRaw = typeof req.body?.content === "string" ? req.body.content : "";
+  const contactRaw = typeof req.body?.contact === "string" ? req.body.contact : "";
+  const content = contentRaw.trim();
+  const contact = contactRaw.trim();
+
+  if (!content) {
+    return res.status(400).json({ error: "feedback content is required" });
+  }
+  if (content.length > 4000) {
+    return res.status(400).json({ error: "feedback content exceeds 4000 characters" });
+  }
+  if (contact.length > 200) {
+    return res.status(400).json({ error: "contact exceeds 200 characters" });
+  }
+
+  const entry = {
+    id: crypto.randomUUID(),
+    createdAt: new Date().toISOString(),
+    contact,
+    content,
+    ip: req.headers["cf-connecting-ip"] || req.headers["x-forwarded-for"] || req.socket.remoteAddress || "",
+    userAgent: req.headers["user-agent"] || ""
+  };
+
+  await appendFeedbackLog(entry);
+
+  if (!feedbackTransporter) {
+    return res.status(202).json({
+      ok: true,
+      emailed: false,
+      message: "feedback received locally; SMTP relay is not configured"
+    });
+  }
+
+  try {
+    const subject = `[Vault Feedback] ${new Date().toISOString()}`;
+    const text = [
+      "New feedback received:",
+      "",
+      `Time: ${entry.createdAt}`,
+      `IP: ${entry.ip}`,
+      `Contact: ${entry.contact || "(none)"}`,
+      "",
+      "Content:",
+      entry.content
+    ].join("\n");
+
+    await feedbackTransporter.sendMail({
+      from: FEEDBACK_FROM,
+      to: FEEDBACK_EMAIL_TO,
+      subject,
+      text
+    });
+
+    return res.status(201).json({ ok: true, emailed: true });
+  } catch (error) {
+    await appendFeedbackLog({
+      id: crypto.randomUUID(),
+      createdAt: new Date().toISOString(),
+      type: "email_error",
+      error: error.message || String(error)
+    });
+    return res.status(502).json({ error: "feedback accepted but email delivery failed" });
+  }
+});
+
 app.get("/api/files/:id/download", authMiddleware, async (req, res) => {
   const record = await getOwnedFile(req.params.id, req.auth.wallet);
   if (!record) {
@@ -728,6 +805,9 @@ async function ensureStorage() {
   if (!fs.existsSync(operationLogFile)) {
     await fsp.writeFile(operationLogFile, "[]", "utf8");
   }
+  if (!fs.existsSync(feedbackLogFile)) {
+    await fsp.writeFile(feedbackLogFile, "[]", "utf8");
+  }
 }
 
 async function readMeta() {
@@ -758,6 +838,34 @@ async function appendOperationLog(log) {
   const logs = await readOperationLog();
   logs.push({ id: crypto.randomUUID(), createdAt: new Date().toISOString(), ...log });
   await fsp.writeFile(operationLogFile, JSON.stringify(logs, null, 2), "utf8");
+}
+
+function buildFeedbackTransporter() {
+  if (!FEEDBACK_SMTP_HOST || !FEEDBACK_SMTP_USER || !FEEDBACK_SMTP_PASS) {
+    return null;
+  }
+  return nodemailer.createTransport({
+    host: FEEDBACK_SMTP_HOST,
+    port: FEEDBACK_SMTP_PORT,
+    secure: FEEDBACK_SMTP_SECURE,
+    auth: {
+      user: FEEDBACK_SMTP_USER,
+      pass: FEEDBACK_SMTP_PASS
+    }
+  });
+}
+
+async function appendFeedbackLog(entry) {
+  let logs = [];
+  try {
+    const text = await fsp.readFile(feedbackLogFile, "utf8");
+    const parsed = JSON.parse(text);
+    logs = Array.isArray(parsed) ? parsed : [];
+  } catch {
+    logs = [];
+  }
+  logs.push(entry);
+  await fsp.writeFile(feedbackLogFile, JSON.stringify(logs, null, 2), "utf8");
 }
 
 async function getOwnedFile(id, wallet) {

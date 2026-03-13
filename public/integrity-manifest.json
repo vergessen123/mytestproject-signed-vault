@@ -1,28 +1,28 @@
 {
   "schema": "vault-frontend-integrity-v1",
-  "generatedAt": "2026-03-13T13:08:54.480Z",
+  "generatedAt": "2026-03-13T14:56:46.496Z",
   "fileCount": 4,
   "files": [
     {
       "path": "app.bundle.js",
-      "bytes": 641696,
-      "sha256": "cfe0d601e16d531ed06ff226fcda8a825258b4b384ec7c28893093d1b6227a69"
+      "bytes": 651895,
+      "sha256": "885295a318a334f3916c00d8c71559b09c73c7a9590cee89c28181288237b098"
     },
     {
       "path": "app.bundle.js.map",
-      "bytes": 1465094,
-      "sha256": "834da68051734a9ad3dfe016ef5915ab259a2ad5a40837ef06c1038fcfc9c885"
+      "bytes": 1480148,
+      "sha256": "44a87a8538864703d4aa00fbdaa5e188937a90fd43322cbe8c65795a3546cecc"
     },
     {
       "path": "index.html",
-      "bytes": 2761,
-      "sha256": "adde8503f606bc450a6f343a494d13fa519e81bc26df24a1325e94480fab6b52"
+      "bytes": 4502,
+      "sha256": "4946eb5789eeeeec7a1cfc9795610c931b563f3e55b8051e8bc863a83e108ed5"
     },
     {
       "path": "style.css",
-      "bytes": 4698,
-      "sha256": "3e021590ecd822092f8e49a0f4c80e50e3cca29eeba7ca18837d685ac57a0390"
+      "bytes": 5300,
+      "sha256": "3966e0c0f63a890ea2725279f8771a7c26d59d0ebcd148f889bd4069fd0204c6"
     }
   ],
-  "version": "20260313T130854Z"
+  "version": "20260313T145646Z"
 }
