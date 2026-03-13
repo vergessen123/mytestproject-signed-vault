@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vault Workspace</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <p class="brand">Vault Workspace</p>
+          <p class="hint">Notion-like private document safe</p>
+        </div>
+        <div class="topbar-right">
+          <span id="walletText" class="wallet-text">未连接钱包</span>
+          <button id="logoutBtn" class="btn btn-subtle hidden">退出</button>
+        </div>
+      </header>
+
+      <section class="doc-card">
+        <h1>签名访问的文件保险柜</h1>
+        <div id="manifesto" class="markdown"></div>
+      </section>
+
+      <section id="authPanel" class="doc-card">
+        <h2>进入授权</h2>
+        <p>进入网址需要钱包签名。下载和删除文件会再次触发独立签名，并将操作哈希绑定到 Base。</p>
+        <button id="connectBtn" class="btn btn-primary">连接 MetaMask 并签名进入</button>
+      </section>
+
+      <section id="vaultPanel" class="hidden">
+        <div class="main-grid">
+          <article class="doc-card">
+            <div class="section-head">
+              <h2>文件区</h2>
+              <div class="inline-actions">
+                <button id="unlockKeyBtn" class="btn btn-subtle">解锁解密密钥</button>
+                <button id="refreshBtn" class="btn btn-subtle">刷新文件</button>
+              </div>
+            </div>
+            <p class="muted">上传支持文本、图片、PDF 和常见文件类型。</p>
+            <form id="uploadForm" class="upload-form">
+              <input id="fileInput" type="file" name="file" required />
+              <textarea
+                id="noteInput"
+                name="note"
+                rows="3"
+                placeholder="备注支持 Markdown，例如：## 合同&#10;- 版本 v2"
+              ></textarea>
+              <button type="submit" class="btn btn-primary">上传文件</button>
+            </form>
+            <div id="filesContainer" class="file-list"></div>
+          </article>
+
+          <aside class="doc-card">
+            <div class="section-head">
+              <h2>链上操作记录</h2>
+              <button id="refreshLogsBtn" class="btn btn-subtle">刷新日志</button>
+            </div>
+            <p id="chainHint" class="muted"></p>
+            <div id="opsContainer" class="ops-list"></div>
+          </aside>
+        </div>
+      </section>
+
+      <p id="toast" class="toast"></p>
+    </main>
+
+    <script type="module" src="./app.bundle.js"></script>
+  </body>
+</html>

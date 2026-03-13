@@ -1,0 +1,38 @@
+{
+  "name": "mytestproject",
+  "version": "1.0.0",
+  "description": "MetaMask signature-gated personal vault with upload/download support",
+  "main": "src/server.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "frontend:build": "node scripts/build-frontend.mjs",
+    "integrity:keygen": "node scripts/integrity-keygen.mjs",
+    "integrity:manifest": "node scripts/integrity-manifest.mjs",
+    "integrity:sign": "node scripts/integrity-sign.mjs",
+    "release:prepare": "npm run frontend:build && npm run integrity:manifest && npm run integrity:sign",
+    "start:trusted": "node scripts/trusted-start.mjs"
+  },
+  "keywords": [
+    "metamask",
+    "evm",
+    "vault",
+    "signature-auth"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^17.2.3",
+    "ethers": "^6.15.0",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "marked": "^17.0.0",
+    "mime-types": "^2.1.35",
+    "multer": "^2.0.2"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.10"
+  }
+}

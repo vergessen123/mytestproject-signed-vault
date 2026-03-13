@@ -1,0 +1,22 @@
+﻿MyTestProject - Signed Access Crypto Vault
+
+Product Positioning
+A local-first encrypted vault website: users must pass EVM wallet signature verification (MetaMask) to enter, and every key action is co-signed and anchored on Base for auditable proof.
+
+Core Value
+1. Private-key controlled access: entering the site, viewing, downloading, and deleting all require wallet signatures.
+2. Zero-trust storage for server owner: files are strongly encrypted before storage; without user signature-derived key material, even the site owner cannot recover plaintext.
+3. On-chain operation evidence: upload/view/download/delete actions are written into Base transaction input data in human-readable English (for example: DELETE contract.pdf).
+4. End-to-end auditability: each operation has local log + tx hash binding, enabling verifiable operation trails.
+5. Frontend integrity hardening: version hash manifest + release signature + trusted startup verification to detect tampering.
+6. Practical file support: text, image, PDF and mainstream file types; single-file limit 20MB.
+
+Typical Use Cases
+- Personal encrypted document vault
+- Team confidential file handoff with signature confirmation
+- Compliance-friendly operation trace for sensitive file lifecycle
+
+Differentiators
+- Not just "login with wallet": all sensitive actions are signature-gated.
+- Not just "store encrypted": decryption authority is bound to user signatures, not server trust.
+- Not just "write hash on chain": operation type + file label are explicitly encoded in tx input data for instant human readability.

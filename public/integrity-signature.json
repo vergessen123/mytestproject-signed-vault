@@ -1,0 +1,8 @@
+{
+  "schema": "vault-frontend-signature-v1",
+  "algorithm": "ed25519",
+  "signedAt": "2026-03-13T13:08:54.735Z",
+  "manifestSha256": "9459309978a36acef5350a2d6f3f559a127819d7c71655b6b4de92486718148c",
+  "signatureBase64": "Mxzk8bsRo8QYhQa0of+zjcTYcusgHSvDXEYinhGI3tK7Tc6cUb9fy7yVDcUMVENu9abNC7eokiSeH6cy+MaWAA==",
+  "publicKeyFingerprint": "42ca8cb3d71006ff"
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "vault-frontend-integrity-v1",
+  "generatedAt": "2026-03-13T13:08:54.480Z",
+  "fileCount": 4,
+  "files": [
+    {
+      "path": "app.bundle.js",
+      "bytes": 641696,
+      "sha256": "cfe0d601e16d531ed06ff226fcda8a825258b4b384ec7c28893093d1b6227a69"
+    },
+    {
+      "path": "app.bundle.js.map",
+      "bytes": 1465094,
+      "sha256": "834da68051734a9ad3dfe016ef5915ab259a2ad5a40837ef06c1038fcfc9c885"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2761,
+      "sha256": "adde8503f606bc450a6f343a494d13fa519e81bc26df24a1325e94480fab6b52"
+    },
+    {
+      "path": "style.css",
+      "bytes": 4698,
+      "sha256": "3e021590ecd822092f8e49a0f4c80e50e3cca29eeba7ca18837d685ac57a0390"
+    }
+  ],
+  "version": "20260313T130854Z"
+}
